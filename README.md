@@ -64,6 +64,7 @@ migrate-lanes hook claude               # print a Claude Code hook snippet
 |---|---|---|
 | golang-migrate (and sqlx reversible) | `<n>_<name>.up.sql` / `.down.sql` | duplicate version, out-of-order |
 | goose | `<n>_<name>.sql` with `-- +goose Up`, or `.go` calling `goose.AddMigration` | duplicate version, out-of-order |
+| Flyway (integer SQL versions) | `V<n>__<name>.sql`, up to 18 digits | duplicate version, out-of-order |
 | sqlx (simple) | `<n>_<name>.sql` | duplicate version, out-of-order |
 | dbmate | `<YYYYMMDDHHMMSS>_<name>.sql` with `-- migrate:up` | duplicate timestamp, out-of-order |
 | Rails | `db/migrate/<YYYYMMDDHHMMSS>_<name>.rb` | duplicate timestamp, out-of-order |
@@ -71,6 +72,8 @@ migrate-lanes hook claude               # print a Claude Code hook snippet
 | Prisma | `migrations/<YYYYMMDDHHMMSS>_<name>/migration.sql` | duplicate timestamp, out-of-order |
 | drizzle-kit | `<out>/meta/_journal.json` | same `idx` with different tags, journal diverged from base, unparsable journal |
 | Alembic | `versions/*.py` with `revision` / `down_revision` | multiple heads, duplicate revision id |
+
+Flyway discovery requires an integer versioned file. If other layouts share the directory, set `tool = "flyway"` explicitly. Repeatable migrations are ignored. In a detected Flyway directory, multipart versions, undo and baseline SQL files stop analysis to avoid unsafe rename suggestions. Only renumber migrations that have never been applied.
 
 Directories are detected automatically. Want another tool? It takes one detector file and one table test. See [CONTRIBUTING.md](CONTRIBUTING.md).
 

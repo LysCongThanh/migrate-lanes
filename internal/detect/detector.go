@@ -81,6 +81,7 @@ func All() []Detector {
 		NewGoose(),
 		NewGolangMigrate(),
 		NewSqlx(),
+		NewFlyway(), // Do not displace an existing numeric directory with a stray V file.
 	}
 }
 
